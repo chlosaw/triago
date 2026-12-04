@@ -13,6 +13,9 @@ const targetEmail = (req: Request): string | undefined => {
 // one machine; per account stops a botnet spreading guesses over many IPs.
 const credentialsPerIp = limiter({ name: 'credentials-ip', windowMinutes: 15, limit: 10 });
 const credentialsPerAccount = limiter({ name: 'credentials-account', windowMinutes: 15, limit: 10, key: targetEmail });
+// Sign-up answers "already registered" for a taken email, so it could be used to check who
+// has an account. Real people sign up once; this stops anyone checking emails in bulk.
+const registerLimiter = limiter({ name: 'register', windowMinutes: 60, limit: 5 });
 // Demo sandboxes are cheap but write to the database; allow a shared office IP to try it.
 const demoLimiter = limiter({ name: 'demo', windowMinutes: 60, limit: 30 });
 // The app refreshes every 15 minutes per tab; this only catches token guessing and loops.
@@ -23,7 +26,7 @@ export const authRouter = Router();
 // Every auth endpoint either sets or reads the refresh cookie.
 authRouter.use(requireSameOrigin);
 
-authRouter.post('/register', credentialsPerIp, credentialsPerAccount, controller.register);
+authRouter.post('/register', registerLimiter, credentialsPerIp, credentialsPerAccount, controller.register);
 authRouter.post('/login', credentialsPerIp, credentialsPerAccount, controller.login);
 authRouter.post('/demo', demoLimiter, controller.demo);
 authRouter.post('/refresh', refreshLimiter, controller.refresh);

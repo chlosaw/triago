@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { useAuth } from './features/auth/context';
 import { AppLayout } from './components/AppLayout';
+import { EnvelopeLoader } from './components/EnvelopeLoader';
 import { AuthPage, LandingPage } from './pages/AuthPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { QueuePage } from './pages/QueuePage';
@@ -12,7 +13,7 @@ export function App() {
   const { state } = useAuth();
 
   if (state.status === 'loading') {
-    return <div className="loading">Loading Triago…</div>;
+    return <EnvelopeLoader />;
   }
 
   if (state.status === 'signed-out') {

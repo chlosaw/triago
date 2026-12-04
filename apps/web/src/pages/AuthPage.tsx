@@ -4,7 +4,6 @@ import { Brand } from '../components/Brand';
 import { Card, Corners } from '../components/Card';
 import { SpaceBackground } from '../components/SpaceBackground';
 import { AuthForm } from '../features/auth/AuthForm';
-import { EmailToTicketDemo } from '../features/auth/EmailToTicketDemo';
 import { useAuth } from '../features/auth/context';
 import { InviteForm } from '../features/auth/InviteForm';
 import { ForgotPasswordForm, ResetPasswordForm } from '../features/auth/PasswordResetForms';
@@ -17,9 +16,9 @@ const STEPS = [
 ];
 
 /** The signed-out pages share the starry hero on the left; the right side changes. */
-function AuthShell({ children, nav, aside }: { children: ReactNode; nav?: ReactNode; aside?: ReactNode }) {
+function AuthShell({ children, nav, landing }: { children: ReactNode; nav?: ReactNode; landing?: boolean }) {
   return (
-    <div className={`page-shell auth-space ${aside ? 'is-landing' : ''}`} data-theme="dark">
+    <div className={`page-shell auth-space ${landing ? 'is-landing' : ''}`} data-theme="dark">
       <SpaceBackground />
       {nav && <nav className="landing-nav">{nav}</nav>}
       <div className="register-shell">
@@ -48,7 +47,6 @@ function AuthShell({ children, nav, aside }: { children: ReactNode; nav?: ReactN
         </div>
 
         <div className="register-panel">
-          {aside}
           {children}
         </div>
       </div>
@@ -75,7 +73,7 @@ export function LandingPage() {
 
   return (
     <AuthShell
-      aside={<EmailToTicketDemo />}
+      landing
       nav={
         <>
           <Link to="/login" className="landing-link">
