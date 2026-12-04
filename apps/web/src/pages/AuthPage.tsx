@@ -46,9 +46,7 @@ function AuthShell({ children, nav, landing }: { children: ReactNode; nav?: Reac
           </ol>
         </div>
 
-        <div className="register-panel">
-          {children}
-        </div>
+        <div className="register-panel">{children}</div>
       </div>
     </div>
   );
